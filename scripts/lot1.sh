@@ -6,6 +6,15 @@ Z=~/storage/downloads/niger-lot1.zip
 cd ~/NigerStudy
 [ -f "$Z" ] || { echo "Zip introuvable : $Z"; exit 1; }
 
+# my-page n'appartient pas a ce depot : le dossier est deplace (pas supprime)
+if [ -d my-page ]; then
+  D=~/my-page
+  [ -e "$D" ] && D=~/my-page-sorti-de-NigerStudy-$(date +%s)
+  mv my-page "$D"
+  echo "Dossier my-page deplace vers $D"
+fi
+if git ls-files --error-unmatch my-page >/dev/null 2>&1; then git rm -q --cached my-page; fi
+
 if [ ! -f $K/release.jks ]; then
   command -v keytool >/dev/null || pkg install -y openjdk-17
   mkdir -p $K
@@ -18,7 +27,8 @@ gh secret set STORE_PASSWORD -R $R < $K/mdp.txt
 gh secret set KEY_PASSWORD -R $R < $K/mdp.txt
 
 unzip -oq "$Z" -d .
-git add -A
+# Jamais de "git add -A" : seuls les dossiers du lot sont ajoutes
+git add android worker .github JOURNAL.md
 git diff --cached --quiet || git commit -m "Lot 1 : base de l'appli" -m "Theme clair et sombre, 3 langues, navigation, mise a jour dans l'appli"
 git pull --rebase
 git push
