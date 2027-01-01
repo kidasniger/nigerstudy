@@ -19,4 +19,95 @@
 <string name="language">Harshe</string>
 <string name="soon">Yana zuwa nan gaba</string>
 <string name="dlfail">Saukewa bai yi nasara ba</string>
+<!-- Lot 2 : comptes et accueil -->
+<string name="hero_sub">Ka shigo da darasi, ka sami takaitaccen bayani, katuna, tambayoyi da taswira, sa’an nan ka sake karatu a lokaci madaidaici.</string>
+<string name="free_badge">Kyauta 100%</string>
+<string name="create_account">Yi asusu kyauta</string>
+<string name="sign_in">Shiga</string>
+<string name="sign_up">Yi asusu</string>
+<string name="feat1">Takaitattun bayanai</string>
+<string name="feat1d">Muhimman abubuwan kowane darasi, cikin ’yan kaɗan.</string>
+<string name="feat2">Sake karatu da wuri</string>
+<string name="feat2d">Katuna suna komowa a daidai lokaci.</string>
+<string name="feat3">Tambayoyi da lura</string>
+<string name="feat3d">Ka auna ci gabanka, darasi da darasi.</string>
+<string name="full_name">Cikakken suna</string>
+<string name="email">Adreshin imel</string>
+<string name="password">Kalmar sirri</string>
+<string name="confirm_password">Tabbatar da kalmar sirri</string>
+<string name="show_password">Nuna</string>
+<string name="hide_password">Ɓoye</string>
+<string name="remember_me">Ka tuna ni</string>
+<string name="forgot_password">Ka manta kalmar sirri?</string>
+<string name="have_account">Kana da asusu?</string>
+<string name="no_account">Babu asusu tukuna?</string>
+<string name="terms">Na amince da ka’idojin amfani</string>
+<string name="sign_out">Fita</string>
+<string name="loading">Ana lodawa…</string>
+<string name="retry">Sake gwadawa</string>
+<string name="next">Na gaba</string>
+<string name="back">Koma baya</string>
+<string name="skip">Tsallake</string>
+<string name="cancel">Soke</string>
+<string name="ok">To</string>
+<string name="optional">na zaɓi</string>
+<string name="continue_anyway">Ci gaba duk da haka</string>
+<string name="pw_weak">Mai rauni</string>
+<string name="pw_fair">Tsakani</string>
+<string name="pw_good">Nagari</string>
+<string name="pw_strong">Mai ƙarfi</string>
+<string name="err_required">Wannan filin dole ne</string>
+<string name="err_email">Ka shigar da imel mai inganci</string>
+<string name="err_password">Aƙalla haruffa 8, tare da haruffa da lambobi</string>
+<string name="err_password_match">Kalmomin sirri ba su daidai ba</string>
+<string name="err_terms">Ka amince da ka’idoji don ci gaba</string>
+<string name="err_invalid_credentials">Imel ko kalmar sirri ba daidai ba ne.</string>
+<string name="err_account_exists">Akwai asusu da wannan imel.</string>
+<string name="err_network">Babu haɗi. Ka duba hanyar sadarwarka ka sake gwadawa.</string>
+<string name="err_too_many">Gwaje-gwaje sun yi yawa. Ka jira kaɗan kafin ka sake gwadawa.</string>
+<string name="err_user_disabled">An kashe wannan asusun.</string>
+<string name="err_not_allowed">Shiga da imel ba a kunna shi tukuna.</string>
+<string name="err_generic">An sami matsala. Ka sake gwadawa.</string>
+<string name="err_profile_load">Ba a iya loda bayananka ba. Ka duba haɗinka.</string>
+<string name="err_profile_save">Ba a iya adana bayananka a intanet a yanzu ba.</string>
+<string name="auth_not_configured">Ba a kunna asusu a wannan sigar tukuna. Ka sake gwadawa bayan sabuntawa na gaba.</string>
+<string name="forgot_title">An manta kalmar sirri</string>
+<string name="forgot_desc">Ka rubuta imelinka: za mu aika mahaɗi na mayarwa.</string>
+<string name="forgot_send">Aika mahaɗi</string>
+<string name="forgot_sent">Duba imel ɗinka</string>
+<string name="forgot_sent_desc">Idan akwai asusu da wannan imel, an aika mahaɗi na mayarwa yanzu.</string>
+<string name="back_to_sign_in">Koma shiga</string>
+<string name="ob_title">Mu daidaita koyonka</string>
+<string name="ob_step">Mataki %1$d daga 4</string>
+<string name="ob_level">Matakinka</string>
+<string name="ob_level_desc">Don daidaita abubuwan koyo.</string>
+<string name="ob_subjects">Darussanka</string>
+<string name="ob_subjects_desc">Ka zaɓi ɗaya ko fiye.</string>
+<string name="ob_goal">Burin yau da kullum</string>
+<string name="ob_goal_desc">Nawa minti a kowace rana?</string>
+<string name="min_per_day">%1$d minti / rana</string>
+<string name="ob_exam">Ranar jarrabawa</string>
+<string name="ob_exam_hint">Don tsara sake karatuka kafin jarrabawa.</string>
+<string name="ob_exam_pick">Zaɓi rana</string>
+<string name="ob_exam_clear">Cire ranar</string>
+<string name="ob_finish">Fara koyi</string>
+<string-array name="levels">
+<item>Firamare</item>
+<item>Kwaleji</item>
+<item>Sakandare</item>
+<item>Jami’a</item>
+<item>Horon ci gaba</item>
+</string-array>
+<string-array name="subjects">
+<item>Lissafi</item>
+<item>Fisikis da kemis</item>
+<item>Kimiyyar rayayyu</item>
+<item>Tarihi da yanayin ƙasa</item>
+<item>Faransanci</item>
+<item>Turanci</item>
+<item>Hausa</item>
+<item>Kwamfuta</item>
+<item>Tattalin arziki</item>
+<item>Wani</item>
+</string-array>
 </resources>

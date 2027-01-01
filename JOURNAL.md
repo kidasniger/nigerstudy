@@ -31,3 +31,13 @@ Après CHAQUE étape : ajouter un rapport, mettre à jour `PLAN.md` si l’état
 - Résultat : mise à jour dans l’appli testée sur téléphone, OK.
 - Reste : notification de nouvelle version (Firebase).
 - Suite : lot 2.
+
+### 2027-01-01 - Lot 2 (code, branche lot-2-comptes)
+- Fait : accueil sans mode invité ni mentions démo/exemple (logo, slogan, illustration, 3 atouts, choix de langue), inscription (nom, e-mail, jauge de force du mot de passe, confirmation, case des conditions), connexion (« se souvenir de moi » : session fermée au prochain démarrage à froid si décoché), mot de passe oublié par e-mail Firebase, personnalisation en 4 étapes passables (niveau, matières, objectif quotidien, date d'examen facultative), profil Firestore `users/{uid}`, déconnexion dans l'onglet Profil. Erreurs Firebase traduites en français, anglais et haoussa ; thèmes clair et sombre ; mise à jour dans l'appli du lot 1 préservée.
+- Technique : dépendances Firebase (BOM 33.7.0, Auth, Firestore) ; plugin google-services appliqué seulement si `android/app/google-services.json` existe, sinon l'appli compile et affiche un avis « comptes pas encore activés » au lieu de planter. Règles dans `firestore.rules` à la racine : chacun ne lit/écrit que son propre `users/{uid}`, tout le reste refusé.
+- Résultat : code écrit sur la branche locale `lot-2-comptes`, rien poussé sur GitHub, rien déployé. Kotlin NON compilé localement (pas de JDK ni de SDK Android sur la machine de travail) : GitHub Actions servira de vérification.
+- Reste : créer le projet Firebase, déposer `google-services.json` (secret GitHub `GOOGLE_SERVICES_B64`, déjà prévu par le workflow, ou fichier dans `android/app/`), activer Authentication e-mail/mot de passe, publier `firestore.rules`, pousser, compiler via GitHub Actions, valider sur téléphone. Haoussa à faire relire. Texte des conditions d'utilisation à rédiger (case conservée).
+
+### 2027-01-01 - Projet Firebase créé
+- Fait : projet Firebase « Niger Study » (ID `niger-study`) créé sur l'offre gratuite Spark, sans carte bancaire, Analytics désactivé. Application Android `com.kidas.nigerstudy` enregistrée, `google-services.json` téléchargé. Authentication e-mail/mot de passe activée (lien sans mot de passe désactivé). Firestore créé en mode production, emplacement `europe-west1`, règles publiées : chacun ne lit/écrit que son propre `users/{uid}`, tout le reste refusé.
+- Reste : fournir `google-services.json` au build (secret GitHub `GOOGLE_SERVICES_B64`), pousser la branche `lot-2-comptes`, compiler via GitHub Actions, valider sur téléphone.

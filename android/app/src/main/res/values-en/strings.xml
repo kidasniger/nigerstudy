@@ -19,4 +19,95 @@
 <string name="language">Language</string>
 <string name="soon">Coming soon</string>
 <string name="dlfail">Download failed</string>
+<!-- Lot 2 : comptes et accueil -->
+<string name="hero_sub">Import a course, get a summary, flashcards, quiz and mind map, then revise at the right time.</string>
+<string name="free_badge">100% free</string>
+<string name="create_account">Create a free account</string>
+<string name="sign_in">Sign in</string>
+<string name="sign_up">Create account</string>
+<string name="feat1">Clear summaries</string>
+<string name="feat1d">The essentials of every course, in a few points.</string>
+<string name="feat2">Spaced repetition</string>
+<string name="feat2d">Cards come back at just the right moment.</string>
+<string name="feat3">Quizzes and tracking</string>
+<string name="feat3d">Measure your progress, subject by subject.</string>
+<string name="full_name">Full name</string>
+<string name="email">Email address</string>
+<string name="password">Password</string>
+<string name="confirm_password">Confirm password</string>
+<string name="show_password">Show</string>
+<string name="hide_password">Hide</string>
+<string name="remember_me">Remember me</string>
+<string name="forgot_password">Forgot password?</string>
+<string name="have_account">Already have an account?</string>
+<string name="no_account">No account yet?</string>
+<string name="terms">I accept the terms of use</string>
+<string name="sign_out">Sign out</string>
+<string name="loading">Loading…</string>
+<string name="retry">Retry</string>
+<string name="next">Next</string>
+<string name="back">Back</string>
+<string name="skip">Skip</string>
+<string name="cancel">Cancel</string>
+<string name="ok">OK</string>
+<string name="optional">optional</string>
+<string name="continue_anyway">Continue anyway</string>
+<string name="pw_weak">Weak</string>
+<string name="pw_fair">Fair</string>
+<string name="pw_good">Good</string>
+<string name="pw_strong">Strong</string>
+<string name="err_required">This field is required</string>
+<string name="err_email">Enter a valid email address</string>
+<string name="err_password">At least 8 characters, with letters and numbers</string>
+<string name="err_password_match">Passwords do not match</string>
+<string name="err_terms">Accept the terms to continue</string>
+<string name="err_invalid_credentials">Incorrect email or password.</string>
+<string name="err_account_exists">An account already exists with this email.</string>
+<string name="err_network">No connection. Check your network and try again.</string>
+<string name="err_too_many">Too many attempts. Wait a bit before trying again.</string>
+<string name="err_user_disabled">This account has been disabled.</string>
+<string name="err_not_allowed">Email sign-in is not enabled yet.</string>
+<string name="err_generic">Something went wrong. Try again.</string>
+<string name="err_profile_load">Your profile could not be loaded. Check your connection.</string>
+<string name="err_profile_save">Your profile could not be saved online right now.</string>
+<string name="auth_not_configured">Accounts are not enabled in this version yet. Try again after the next update.</string>
+<string name="forgot_title">Forgot password</string>
+<string name="forgot_desc">Enter your email and we will send you a reset link.</string>
+<string name="forgot_send">Send link</string>
+<string name="forgot_sent">Check your inbox</string>
+<string name="forgot_sent_desc">If an account exists with this email, a reset link has just been sent.</string>
+<string name="back_to_sign_in">Back to sign in</string>
+<string name="ob_title">Let’s personalise your learning</string>
+<string name="ob_step">Step %1$d of 4</string>
+<string name="ob_level">Your level</string>
+<string name="ob_level_desc">So content fits you.</string>
+<string name="ob_subjects">Your subjects</string>
+<string name="ob_subjects_desc">Pick one or more.</string>
+<string name="ob_goal">Daily goal</string>
+<string name="ob_goal_desc">How many minutes per day?</string>
+<string name="min_per_day">%1$d min / day</string>
+<string name="ob_exam">Exam date</string>
+<string name="ob_exam_hint">To plan your revision before the test.</string>
+<string name="ob_exam_pick">Pick a date</string>
+<string name="ob_exam_clear">Remove date</string>
+<string name="ob_finish">Start</string>
+<string-array name="levels">
+<item>Primary</item>
+<item>Middle school</item>
+<item>High school</item>
+<item>University</item>
+<item>Adult learning</item>
+</string-array>
+<string-array name="subjects">
+<item>Mathematics</item>
+<item>Physics &amp; chemistry</item>
+<item>Biology</item>
+<item>History &amp; geography</item>
+<item>French</item>
+<item>English</item>
+<item>Hausa</item>
+<item>Computer science</item>
+<item>Economics</item>
+<item>Other</item>
+</string-array>
 </resources>
