@@ -16,3 +16,8 @@ Format : date, ce qui a été fait, résultat, difficultés, décision, suite.
 
 ## 3. Règle de mise à jour
 Après CHAQUE étape : ajouter un rapport, mettre à jour `PLAN.md` si l’état change, commit, puis le dire au propriétaire.
+
+### 2027-01-01 - Structure du projet
+- Fait : dossiers maquettes, android, web ; plan mis à jour.
+- Décision : Android natif (pas de WebView), Firebase.
+- Suite : lot 1.
