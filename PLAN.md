@@ -12,6 +12,8 @@ Mis à jour le 01/01/2027. En cas d’écart, le code fait foi.
 - Dépôt : `kidasniger/NigerStudy`, branche `main`. Paquet : `com.kidas.nigerstudy`.
 - Dossier sur le téléphone (Termux) : `~/NigerStudy`.
 - Tout reste gratuit, sans carte bancaire.
+- Pas de mode invité dans l’appli mobile : un compte est nécessaire (écart voulu avec la maquette, pas de bouton « Explorer sans compte »).
+- Les visiteurs sans compte auront une page web, limitée à la consultation : statistiques, recommandations, commentaires et critiques, etc.
 
 ## 2. Façon de travailler
 - Réponses en français, courtes, une étape à la fois, une seule option recommandée.
