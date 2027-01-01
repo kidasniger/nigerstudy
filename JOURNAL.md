@@ -20,4 +20,8 @@ Après CHAQUE étape : ajouter un rapport, mettre à jour `PLAN.md` si l’état
 ### 2027-01-01 - Structure du projet
 - Fait : dossiers maquettes, android, web ; plan mis à jour.
 - Décision : Android natif (pas de WebView), Firebase.
-- Suite : lot 1.
+
+### 2027-01-01 - Lot 1
+- Fait : base Compose (thème, 3 langues, navigation), mise à jour dans l’appli, Worker /maj.
+- À vérifier : compilation et rendu sur téléphone ; haoussa.
+- Reste : déployer le Worker, définir la variable MAJ_URL, notification de nouvelle version (projet Firebase).

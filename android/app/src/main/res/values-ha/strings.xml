@@ -1,0 +1,22 @@
+<resources>
+<string name="app_name">Niger Study</string>
+<string name="slogan">Koyi da hikima. Tuna tsawon lokaci.</string>
+<string name="tab1">Gida</string>
+<string name="tab2">Sake</string>
+<string name="tab3">Darussa</string>
+<string name="tab4">AI</string>
+<string name="tab5">Bayanina</string>
+<string name="later">Daga baya</string>
+<string name="download">Sauke</string>
+<string name="available">Akwai sabon sigar</string>
+<string name="changes">Abubuwan da suka canza</string>
+<string name="install">Shigar da sabuntawa</string>
+<string name="downloading">Ana saukewa</string>
+<string name="check">Duba sabuntawa</string>
+<string name="uptodate">Manhajarka sabuwa ce</string>
+<string name="checkfail">Ba a iya dubawa ba</string>
+<string name="theme">Jigo</string>
+<string name="language">Harshe</string>
+<string name="soon">Yana zuwa nan gaba</string>
+<string name="dlfail">Saukewa bai yi nasara ba</string>
+</resources>

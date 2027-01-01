@@ -1,0 +1,22 @@
+<resources>
+<string name="app_name">Niger Study</string>
+<string name="slogan">Apprends plus malin. Mémorise plus longtemps.</string>
+<string name="tab1">Accueil</string>
+<string name="tab2">Révision</string>
+<string name="tab3">Cours</string>
+<string name="tab4">IA</string>
+<string name="tab5">Profil</string>
+<string name="later">Plus tard</string>
+<string name="download">Télécharger</string>
+<string name="available">Mise à jour disponible</string>
+<string name="changes">Modifications apportées</string>
+<string name="install">Installer la mise à jour</string>
+<string name="downloading">Téléchargement</string>
+<string name="check">Vérifier les mises à jour</string>
+<string name="uptodate">Votre application est à jour</string>
+<string name="checkfail">Vérification impossible</string>
+<string name="theme">Thème</string>
+<string name="language">Langue</string>
+<string name="soon">Bientôt disponible</string>
+<string name="dlfail">Le téléchargement a échoué</string>
+</resources>

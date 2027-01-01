@@ -1,0 +1,119 @@
+package com.kidas.nigerstudy
+
+import android.content.Context
+import android.content.res.Configuration
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
+import kotlinx.coroutines.delay
+import java.util.Locale
+
+private val tabs = listOf(
+    R.string.tab1 to R.drawable.ic_home, R.string.tab2 to R.drawable.ic_cards,
+    R.string.tab3 to R.drawable.ic_library, R.string.tab4 to R.drawable.ic_spark,
+    R.string.tab5 to R.drawable.ic_user
+)
+
+class MainActivity : ComponentActivity() {
+    private val prefs get() = getSharedPreferences("ns", MODE_PRIVATE)
+
+    override fun attachBaseContext(base: Context) {
+        val p = base.getSharedPreferences("ns", MODE_PRIVATE)
+        val conf = Configuration(base.resources.configuration)
+        p.getString("lang", null)?.let { conf.setLocale(Locale(it)) }
+        p.getString("theme", null)?.let {
+            val night = if (it == "dark") Configuration.UI_MODE_NIGHT_YES else Configuration.UI_MODE_NIGHT_NO
+            conf.uiMode = (conf.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or night
+        }
+        super.attachBaseContext(base.createConfigurationContext(conf))
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            val isDark = isSystemInDarkTheme()
+            SideEffect {
+                WindowCompat.getInsetsController(window, window.decorView).apply {
+                    isAppearanceLightStatusBars = !isDark
+                    isAppearanceLightNavigationBars = !isDark
+                }
+            }
+            NigerTheme(isDark) { App(isDark) }
+        }
+    }
+
+    private fun set(key: String, value: String) {
+        prefs.edit().putString(key, value).apply()
+        recreate()
+    }
+
+    @Composable
+    private fun App(isDark: Boolean) {
+        var splash by rememberSaveable { mutableStateOf(true) }
+        var tab by rememberSaveable { mutableIntStateOf(0) }
+        val updater = remember { Updater(applicationContext) }
+        LaunchedEffect(Unit) {
+            if (splash) { delay(1400); splash = false }
+        }
+        LaunchedEffect(Unit) { updater.check(manual = false) }
+
+        if (splash) {
+            Surface(Modifier.fillMaxSize()) {
+                Column(Modifier.fillMaxSize(), Arrangement.Center, Alignment.CenterHorizontally) {
+                    Image(painterResource(R.drawable.logo), stringResource(R.string.app_name))
+                    Spacer(Modifier.height(16.dp))
+                    Text(stringResource(R.string.slogan), style = MaterialTheme.typography.bodyLarge)
+                }
+            }
+            return
+        }
+        Scaffold(bottomBar = {
+            NavigationBar {
+                tabs.forEachIndexed { i, (label, icon) ->
+                    NavigationBarItem(
+                        selected = tab == i, onClick = { tab = i },
+                        icon = { Icon(painterResource(icon), null) },
+                        label = { Text(stringResource(label), maxLines = 1) }
+                    )
+                }
+            }
+        }) { pad ->
+            Column(Modifier.padding(pad).fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Text(stringResource(tabs[tab].first), style = MaterialTheme.typography.titleLarge)
+                if (tab == 4) Settings(isDark, updater) else Text(stringResource(R.string.soon))
+            }
+        }
+        UpdateSheet(updater)
+    }
+
+    @Composable
+    private fun Settings(isDark: Boolean, updater: Updater) {
+        val current = LocalConfiguration.current.locales[0].language
+        Text(stringResource(R.string.language))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf("fr" to "Français", "en" to "English", "ha" to "Hausa").forEach { (code, name) ->
+                FilterChip(selected = current == code, onClick = { set("lang", code) }, label = { Text(name) })
+            }
+        }
+        Text(stringResource(R.string.theme))
+        Switch(checked = isDark, onCheckedChange = { set("theme", if (it) "dark" else "light") })
+        OutlinedButton(onClick = { updater.check(manual = true) }) { Text(stringResource(R.string.check)) }
+        Text("v" + BuildConfig.VERSION_NAME, style = MaterialTheme.typography.labelMedium)
+    }
+}
