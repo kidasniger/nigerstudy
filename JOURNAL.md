@@ -25,3 +25,9 @@ Après CHAQUE étape : ajouter un rapport, mettre à jour `PLAN.md` si l’état
 - Fait : base Compose (thème, 3 langues, navigation), mise à jour dans l’appli, Worker /maj.
 - À vérifier : compilation et rendu sur téléphone ; haoussa.
 - Reste : déployer le Worker, définir la variable MAJ_URL, notification de nouvelle version (projet Firebase).
+
+### 2027-01-01 - Worker et mise à jour
+- Fait : Worker déployé par la liaison Git Cloudflare (dossier worker), secret RELEASES_TOKEN (expire dans 1 an), variable MAJ_URL.
+- Résultat : mise à jour dans l’appli testée sur téléphone, OK.
+- Reste : notification de nouvelle version (Firebase).
+- Suite : lot 2.
