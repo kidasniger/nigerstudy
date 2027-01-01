@@ -91,6 +91,35 @@
 <string name="ob_exam_pick">Choisir une date</string>
 <string name="ob_exam_clear">Retirer la date</string>
 <string name="ob_finish">Commencer</string>
+<!-- Écran : tableau de bord -->
+<string name="dashboard">Tableau de bord</string>
+<string name="greet_am">Bonjour, %1$s</string>
+<string name="greet_pm">Bonsoir, %1$s</string>
+<string name="do_now">À faire maintenant</string>
+<string name="today">Aujourd’hui</string>
+<string name="due_lbl_one">carte à réviser aujourd’hui</string>
+<string name="due_lbl_other">cartes à réviser aujourd’hui</string>
+<string name="review_now">Réviser maintenant</string>
+<string name="all_done">Rien à faire — reviens demain !</string>
+<string name="all_done_desc">Ta révision du jour est terminée.</string>
+<string name="go_library">Parcourir la bibliothèque</string>
+<string name="goal_today">Objectif du jour</string>
+<string name="goal_of">/ %1$d min</string>
+<string name="streak">Série de jours</string>
+<string name="streak_lbl_one">jour d’affilée</string>
+<string name="streak_lbl_other">jours d’affilée</string>
+<string name="week">Cette semaine</string>
+<string name="total_min">Minutes étudiées · %1$d</string>
+<string name="plan_today">Planning du jour</string>
+<string name="no_tasks">Aucune tâche aujourd’hui</string>
+<string name="add_task">Ajouter une tâche</string>
+<string name="lib_recent">Ma bibliothèque</string>
+<string name="see_all">Tout voir</string>
+<string name="lib_empty">Aucun cours pour l’instant</string>
+<string name="lib_empty_desc">Tes cours importés apparaîtront ici.</string>
+<string-array name="days_short"><item>Lun</item><item>Mar</item><item>Mer</item><item>Jeu</item><item>Ven</item><item>Sam</item><item>Dim</item></string-array>
+<string-array name="days_full"><item>lundi</item><item>mardi</item><item>mercredi</item><item>jeudi</item><item>vendredi</item><item>samedi</item><item>dimanche</item></string-array>
+<string-array name="months_short"><item>janv.</item><item>févr.</item><item>mars</item><item>avr.</item><item>mai</item><item>juin</item><item>juil.</item><item>août</item><item>sept.</item><item>oct.</item><item>nov.</item><item>déc.</item></string-array>
 <string-array name="levels">
 <item>Primaire</item>
 <item>Collège</item>
