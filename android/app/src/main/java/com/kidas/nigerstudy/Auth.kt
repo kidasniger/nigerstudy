@@ -68,7 +68,7 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
 
-data class UserProfile(val uid: String, val name: String, val email: String)
+data class UserProfile(val uid: String, val name: String, val email: String, val goalMinutes: Int = 20)
 
 sealed interface AuthState {
     data object Loading : AuthState
@@ -146,7 +146,8 @@ class AuthController(context: Context) {
         val profile = UserProfile(
             uid = uid,
             name = doc.getString("name")?.takeIf { it.isNotBlank() } ?: fallback.name,
-            email = doc.getString("email")?.takeIf { it.isNotBlank() } ?: fallback.email
+            email = doc.getString("email")?.takeIf { it.isNotBlank() } ?: fallback.email,
+            goalMinutes = (doc.getLong("goalMinutes") ?: 20L).toInt().coerceAtLeast(1)
         )
         val onboarded = doc.getBoolean("onboarded") == true || prefs.getBoolean("onboarded_$uid", false)
         return if (onboarded) AuthState.Ready(profile) else AuthState.Onboarding(profile)
@@ -200,9 +201,12 @@ class AuthController(context: Context) {
     }
 
     /** Retourne false si l'ecriture Firestore a echoue (l'utilisateur peut continuer quand meme). */
+    private var pendingGoalMinutes = 20
+
     suspend fun saveOnboarding(
         level: String?, subjects: List<String>, goalMinutes: Int, examDate: String?, language: String
     ): Boolean {
+        pendingGoalMinutes = goalMinutes
         val user = auth?.currentUser ?: return false
         val saved = runCatching {
             val ref = db?.collection("users")?.document(user.uid) ?: throw AuthNotConfiguredException()
@@ -228,7 +232,7 @@ class AuthController(context: Context) {
     fun finishLocally() {
         val user = auth?.currentUser ?: return
         prefs.edit().putBoolean("onboarded_${user.uid}", true).apply()
-        state = AuthState.Ready(UserProfile(user.uid, user.displayName.orEmpty(), user.email.orEmpty()))
+        state = AuthState.Ready(UserProfile(user.uid, user.displayName.orEmpty(), user.email.orEmpty(), pendingGoalMinutes))
     }
 
     fun signOut() {

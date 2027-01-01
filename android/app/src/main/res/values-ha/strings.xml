@@ -91,6 +91,35 @@
 <string name="ob_exam_pick">Zaɓi rana</string>
 <string name="ob_exam_clear">Cire ranar</string>
 <string name="ob_finish">Fara koyi</string>
+<!-- Allo: allon bayanai -->
+<string name="dashboard">Allon bayanai</string>
+<string name="greet_am">Sannu, %1$s</string>
+<string name="greet_pm">Sannu da yamma, %1$s</string>
+<string name="do_now">A yanzu a yi</string>
+<string name="today">Yau</string>
+<string name="due_lbl_one">kati don sake karatu yau</string>
+<string name="due_lbl_other">katuna don sake karatu yau</string>
+<string name="review_now">Fara sake karatu</string>
+<string name="all_done">Babu aiki — sai gobe!</string>
+<string name="all_done_desc">Sake karatunka na yau ya cika.</string>
+<string name="go_library">Zagaya laburari</string>
+<string name="goal_today">Burin yau</string>
+<string name="goal_of">/ minti %1$d</string>
+<string name="streak">Kwanaki a jere</string>
+<string name="streak_lbl_one">rana a jere</string>
+<string name="streak_lbl_other">kwanaki a jere</string>
+<string name="week">Wannan mako</string>
+<string name="total_min">Minti na karatu · %1$d</string>
+<string name="plan_today">Shirin yau</string>
+<string name="no_tasks">Babu aiki yau</string>
+<string name="add_task">Ƙara aiki</string>
+<string name="lib_recent">Laburarina</string>
+<string name="see_all">Duba duka</string>
+<string name="lib_empty">Babu darasi tukuna</string>
+<string name="lib_empty_desc">Darussanka da ka shigo da su za su bayyana a nan.</string>
+<string-array name="days_short"><item>Lit</item><item>Tal</item><item>Lar</item><item>Alh</item><item>Jum</item><item>Asa</item><item>Lah</item></string-array>
+<string-array name="days_full"><item>Litinin</item><item>Talata</item><item>Laraba</item><item>Alhamis</item><item>Juma’a</item><item>Asabar</item><item>Lahadi</item></string-array>
+<string-array name="months_short"><item>Jan</item><item>Fab</item><item>Mar</item><item>Afi</item><item>May</item><item>Yun</item><item>Yul</item><item>Agu</item><item>Sat</item><item>Okt</item><item>Nuw</item><item>Dis</item></string-array>
 <string-array name="levels">
 <item>Firamare</item>
 <item>Kwaleji</item>

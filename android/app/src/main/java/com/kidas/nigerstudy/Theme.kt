@@ -555,7 +555,7 @@ fun NigerBanner(text: String, modifier: Modifier = Modifier, error: Boolean = tr
 
 enum class NigerIconKind {
     ChevronLeft, ChevronRight, Check, User, Mail, Lock, Eye, EyeOff,
-    Calendar, Info, Alert, BookOpen, Refresh, Chart, Logout
+    Calendar, Info, Alert, BookOpen, Refresh, Chart, Logout, Flame, Plus, Clock, Cards
 }
 
 /**
@@ -669,6 +669,36 @@ fun NigerIcon(kind: NigerIconKind, size: Dp, tint: Color, modifier: Modifier = M
                 line(15f to 20f, 15f to 10f)
                 line(20f to 20f, 20f to 14f)
                 line(3.5f to 20f, 20.5f to 20f)
+            }
+            NigerIconKind.Flame -> {
+                val path = Path().apply {
+                    moveTo(12f * u, 3.5f * u)
+                    cubicTo(14.8f * u, 6.5f * u, 17.5f * u, 9.1f * u, 17.5f * u, 12.6f * u)
+                    cubicTo(17.5f * u, 15.64f * u, 15.04f * u, 18.1f * u, 12f * u, 18.1f * u)
+                    cubicTo(8.96f * u, 18.1f * u, 6.5f * u, 15.64f * u, 6.5f * u, 12.6f * u)
+                    cubicTo(6.5f * u, 10.9f * u, 7f * u, 9.5f * u, 8f * u, 8.2f * u)
+                    cubicTo(8.3f * u, 9.2f * u, 8.9f * u, 10.1f * u, 9.8f * u, 10.6f * u)
+                    cubicTo(9.8f * u, 7.6f * u, 10.8f * u, 5.3f * u, 12f * u, 3.5f * u)
+                    close()
+                }
+                drawPath(path, tint, style = stroke)
+            }
+            NigerIconKind.Plus -> {
+                line(12f to 5f, 12f to 19f)
+                line(5f to 12f, 19f to 12f)
+            }
+            NigerIconKind.Clock -> {
+                circle(12f, 12f, 8f)
+                line(12f to 7.5f, 12f to 12f, 15f to 14.5f)
+            }
+            NigerIconKind.Cards -> {
+                rect(4f, 7.5f, 12.5f, 12.5f, 2.5f)
+                val path = Path().apply {
+                    moveTo(8f * u, 4.2f * u); lineTo(17.8f * u, 4f * u)
+                    quadraticBezierTo(20f * u, 4f * u, 20f * u, 6.3f * u)
+                    lineTo(20f * u, 17.3f * u)
+                }
+                drawPath(path, tint, style = stroke)
             }
             NigerIconKind.Logout -> {
                 val path = Path().apply {

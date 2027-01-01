@@ -111,7 +111,7 @@ class MainActivity : ComponentActivity() {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        stringResource(tabs[tab].first),
+                        stringResource(if (tab == 0) R.string.dashboard else tabs[tab].first),
                         color = scheme.onSurface,
                         fontSize = 17.sp, lineHeight = 21.sp, fontWeight = FontWeight.Bold,
                         maxLines = 1,
@@ -167,7 +167,8 @@ class MainActivity : ComponentActivity() {
                     .verticalScroll(rememberScrollState())
                     .padding(start = 20.dp, end = 20.dp, bottom = 28.dp)
             ) {
-                if (tab == 4) Settings(isDark, updater, ready.profile, auth::signOut)
+                if (tab == 0) DashboardScreen(ready.profile) { tab = 2 }
+                else if (tab == 4) Settings(isDark, updater, ready.profile, auth::signOut)
                 else Text(
                     stringResource(R.string.soon),
                     color = scheme.onSurfaceVariant,
