@@ -1,0 +1,18 @@
+# JOURNAL ET PASSATION - Niger Study
+
+Permet de reprendre le projet avec n’importe quelle IA ou personne. AUCUN secret ici.
+La façon de travailler est dans `PLAN.md` (une seule source, pour éviter les contradictions).
+
+## 1. Limites connues
+- Maquettes seulement : pas de serveur, IA simulée.
+
+## 2. Rapports d’étapes
+Format : date, ce qui a été fait, résultat, difficultés, décision, suite.
+
+### 2027-01-01 - Maquettes corrigées
+- Fait : mode audio, textes manquants, titres, graphiques, carte mentale, bibliothèque, menu masqué avant connexion.
+- Résultat : principaux écrans corrigés vérifiés en français, mode clair, sans erreur JavaScript.
+- Suite : validation par le propriétaire.
+
+## 3. Règle de mise à jour
+Après CHAQUE étape : ajouter un rapport, mettre à jour `PLAN.md` si l’état change, commit, puis le dire au propriétaire.
