@@ -13,7 +13,12 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun UpdateSheet(updater: Updater) {
     val r = updater.release ?: return
-    ModalBottomSheet(onDismissRequest = updater::dismiss) {
+    ModalBottomSheet(
+        onDismissRequest = updater::dismiss,
+        containerColor = MaterialTheme.colorScheme.surface,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        dragHandle = { BottomSheetDefaults.DragHandle(color = LocalNigerPalette.current.borderStrong) }
+    ) {
         Column(Modifier.padding(start = 24.dp, end = 24.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(stringResource(R.string.available), style = MaterialTheme.typography.titleLarge)
             Text("v${BuildConfig.VERSION_NAME} → ${r.tag}  ·  %.1f Mo".format(r.size / 1048576.0))
@@ -23,10 +28,10 @@ fun UpdateSheet(updater: Updater) {
             val p = updater.progress
             if (p != null) {
                 Text(stringResource(R.string.downloading) + " $p %")
-                LinearProgressIndicator(progress = { p / 100f }, modifier = Modifier.fillMaxWidth())
+                LinearProgressIndicator(progress = { p / 100f }, modifier = Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.primary, trackColor = MaterialTheme.colorScheme.surfaceContainerHighest)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                OutlinedButton(onClick = updater::dismiss, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.later)) }
+                OutlinedButton(onClick = updater::dismiss, modifier = Modifier.weight(1f), colors = nigerOutlinedButtonColors(), border = nigerOutlinedButtonBorder()) { Text(stringResource(R.string.later)) }
                 val ready = updater.apk != null
                 Button(onClick = { if (ready) updater.install() else updater.download() }, enabled = p == null, modifier = Modifier.weight(1.5f)) {
                     Text(stringResource(if (ready) R.string.install else R.string.download))

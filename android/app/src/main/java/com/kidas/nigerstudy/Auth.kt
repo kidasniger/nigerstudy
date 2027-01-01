@@ -259,9 +259,14 @@ private enum class AuthScreen { Welcome, SignUp, SignIn, Forgot, ForgotSent }
 @Composable
 fun AuthScreens(controller: AuthController, onLanguageChange: (String) -> Unit) {
     var screen by rememberSaveable { mutableStateOf(AuthScreen.Welcome) }
+    Surface(
+        Modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.background,
+        contentColor = MaterialTheme.colorScheme.onBackground
+    ) {
     when (val s = controller.state) {
         AuthState.Loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            CircularProgressIndicator()
+            CircularProgressIndicator(color = MaterialTheme.colorScheme.primary, trackColor = MaterialTheme.colorScheme.surfaceContainerHighest)
         }
         AuthState.LoadFailed -> Column(
             Modifier.fillMaxSize().padding(24.dp),
@@ -270,7 +275,7 @@ fun AuthScreens(controller: AuthController, onLanguageChange: (String) -> Unit) 
             Text(stringResource(R.string.err_profile_load), textAlign = TextAlign.Center)
             Spacer(Modifier.height(16.dp))
             Button(onClick = controller::refresh) { Text(stringResource(R.string.retry)) }
-            TextButton(onClick = controller::signOut) { Text(stringResource(R.string.sign_out)) }
+            TextButton(onClick = controller::signOut, colors = nigerLinkButtonColors()) { Text(stringResource(R.string.sign_out)) }
         }
         is AuthState.Onboarding -> OnboardingScreen(controller)
         else -> {
@@ -300,12 +305,13 @@ fun AuthScreens(controller: AuthController, onLanguageChange: (String) -> Unit) 
             }
         }
     }
+    }
 }
 
 @Composable
 private fun PatternBand(modifier: Modifier = Modifier) {
-    val orange = Color(0xFFF0925F)
-    val green = Color(0xFF5CC672)
+    val orange = MaterialTheme.colorScheme.primary
+    val green = MaterialTheme.colorScheme.secondary
     Canvas(modifier.fillMaxWidth().height(22.dp)) {
         val u = 14.dp.toPx()
         var x = 0f
@@ -371,7 +377,12 @@ private fun WelcomeScreen(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        Card(Modifier.fillMaxWidth()) {
+        OutlinedCard(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(20.dp),
+            colors = nigerCardColors(),
+            border = nigerCardBorder()
+        ) {
             Column(
                 Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -395,6 +406,10 @@ private fun WelcomeScreen(
                     colors = AssistChipDefaults.assistChipColors(
                         containerColor = MaterialTheme.colorScheme.secondaryContainer,
                         labelColor = MaterialTheme.colorScheme.onSecondaryContainer
+                    ),
+                    border = AssistChipDefaults.assistChipBorder(
+                        enabled = true,
+                        borderColor = MaterialTheme.colorScheme.secondary
                     )
                 )
                 CapIllustration()
@@ -410,7 +425,7 @@ private fun WelcomeScreen(
                 Button(onClick = onSignUp, Modifier.fillMaxWidth().height(52.dp)) {
                     Text(stringResource(R.string.create_account))
                 }
-                OutlinedButton(onClick = onSignIn, Modifier.fillMaxWidth().height(52.dp)) {
+                OutlinedButton(onClick = onSignIn, Modifier.fillMaxWidth().height(52.dp), colors = nigerOutlinedButtonColors(), border = nigerOutlinedButtonBorder()) {
                     Text(stringResource(R.string.sign_in))
                 }
             }
@@ -427,7 +442,9 @@ private fun WelcomeScreen(
                     selected = currentLang == code,
                     onClick = { if (currentLang != code) onLanguageChange(code) },
                     label = { Text(name) },
-                    modifier = Modifier.padding(horizontal = 4.dp)
+                    modifier = Modifier.padding(horizontal = 4.dp),
+                    colors = nigerChipColors(),
+                    border = nigerChipBorder(currentLang == code)
                 )
             }
         }
@@ -436,7 +453,12 @@ private fun WelcomeScreen(
 
 @Composable
 private fun FeatureCard(icon: Int, title: Int, desc: Int) {
-    Card(Modifier.fillMaxWidth()) {
+    OutlinedCard(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(20.dp),
+        colors = nigerCardColors(),
+        border = nigerCardBorder()
+    ) {
         Row(
             Modifier.fillMaxWidth().padding(16.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -467,7 +489,12 @@ private fun AuthCard(title: Int, content: @Composable ColumnScope.() -> Unit) {
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.Center
     ) {
-        Card(Modifier.fillMaxWidth()) {
+        OutlinedCard(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(20.dp),
+            colors = nigerCardColors(),
+            border = nigerCardBorder()
+        ) {
             Column(
                 Modifier.fillMaxWidth().padding(20.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -529,7 +556,7 @@ private fun PasswordField(
         visualTransformation = if (visible) VisualTransformation.None else PasswordVisualTransformation(),
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
         trailingIcon = {
-            TextButton(onClick = { visible = !visible }) {
+            TextButton(onClick = { visible = !visible }, colors = nigerLinkButtonColors()) {
                 Text(stringResource(if (visible) R.string.hide_password else R.string.show_password))
             }
         },
@@ -539,6 +566,7 @@ private fun PasswordField(
                 supporting != null -> supporting()
             }
         },
+        colors = nigerTextFieldColors(),
         modifier = Modifier.fillMaxWidth()
     )
 }
@@ -555,6 +583,7 @@ private fun EmailField(value: String, onChange: (String) -> Unit, error: Int?) {
         supportingText = {
             if (error != null) Text(stringResource(error), color = MaterialTheme.colorScheme.error)
         },
+        colors = nigerTextFieldColors(),
         modifier = Modifier.fillMaxWidth()
     )
 }
@@ -587,6 +616,7 @@ private fun SignUpScreen(controller: AuthController, onSignIn: () -> Unit) {
             supportingText = {
                 if (nameError != null) Text(stringResource(nameError!!), color = MaterialTheme.colorScheme.error)
             },
+            colors = nigerTextFieldColors(),
             modifier = Modifier.fillMaxWidth()
         )
         EmailField(email, { email = it }, emailError)
@@ -597,9 +627,10 @@ private fun SignUpScreen(controller: AuthController, onSignIn: () -> Unit) {
                     modifier = Modifier.fillMaxWidth(),
                     color = when (score) {
                         0, 1 -> MaterialTheme.colorScheme.error
-                        2 -> Color(0xFFB7791F)
-                        else -> Color(0xFF2E8B4A)
-                    }
+                        2 -> LocalNigerPalette.current.amberInk
+                        else -> LocalNigerPalette.current.greenStrong
+                    },
+                    trackColor = MaterialTheme.colorScheme.surfaceContainerHighest
                 )
                 Text(
                     stringResource(
@@ -617,7 +648,7 @@ private fun SignUpScreen(controller: AuthController, onSignIn: () -> Unit) {
         PasswordField(confirm, { confirm = it }, R.string.confirm_password, confirmError)
         Column(Modifier.fillMaxWidth()) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Checkbox(checked = terms, onCheckedChange = { terms = it })
+                Checkbox(checked = terms, onCheckedChange = { terms = it }, colors = nigerCheckboxColors())
                 Text(stringResource(R.string.terms), style = MaterialTheme.typography.bodyMedium)
             }
             if (termsError != null) {
@@ -646,7 +677,7 @@ private fun SignUpScreen(controller: AuthController, onSignIn: () -> Unit) {
                 busy = false
             }
         }
-        TextButton(onClick = onSignIn) {
+        TextButton(onClick = onSignIn, colors = nigerLinkButtonColors()) {
             Text(stringResource(R.string.have_account) + " " + stringResource(R.string.sign_in))
         }
     }
@@ -668,7 +699,7 @@ private fun SignInScreen(controller: AuthController, onSignUp: () -> Unit, onFor
         EmailField(email, { email = it }, emailError)
         PasswordField(password, { password = it }, R.string.password, passwordError)
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Checkbox(checked = rememberMe, onCheckedChange = { rememberMe = it })
+            Checkbox(checked = rememberMe, onCheckedChange = { rememberMe = it }, colors = nigerCheckboxColors())
             Text(stringResource(R.string.remember_me), style = MaterialTheme.typography.bodyMedium)
         }
         ErrorText(generalError)
@@ -684,8 +715,8 @@ private fun SignInScreen(controller: AuthController, onSignUp: () -> Unit, onFor
                 busy = false
             }
         }
-        TextButton(onClick = onForgot) { Text(stringResource(R.string.forgot_password)) }
-        TextButton(onClick = onSignUp) {
+        TextButton(onClick = onForgot, colors = nigerLinkButtonColors()) { Text(stringResource(R.string.forgot_password)) }
+        TextButton(onClick = onSignUp, colors = nigerLinkButtonColors()) {
             Text(stringResource(R.string.no_account) + " " + stringResource(R.string.sign_up))
         }
     }
@@ -721,7 +752,7 @@ private fun ForgotScreen(controller: AuthController, onSent: () -> Unit, onBack:
                 busy = false
             }
         }
-        TextButton(onClick = onBack) { Text(stringResource(R.string.back_to_sign_in)) }
+        TextButton(onClick = onBack, colors = nigerLinkButtonColors()) { Text(stringResource(R.string.back_to_sign_in)) }
     }
 }
 
@@ -774,16 +805,26 @@ private fun OnboardingScreen(controller: AuthController) {
     ) {
         Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
             Image(painterResource(R.drawable.logo), stringResource(R.string.app_name), Modifier.width(120.dp))
-            TextButton(onClick = { finish() }, enabled = !busy) { Text(stringResource(R.string.skip)) }
+            TextButton(onClick = { finish() }, enabled = !busy, colors = nigerLinkButtonColors()) { Text(stringResource(R.string.skip)) }
         }
         Text(stringResource(R.string.ob_title), style = MaterialTheme.typography.titleLarge)
-        LinearProgressIndicator(progress = { (step + 1) / 4f }, modifier = Modifier.fillMaxWidth())
+        LinearProgressIndicator(
+            progress = { (step + 1) / 4f },
+            modifier = Modifier.fillMaxWidth(),
+            color = MaterialTheme.colorScheme.primary,
+            trackColor = MaterialTheme.colorScheme.surfaceContainerHighest
+        )
         Text(
             stringResource(R.string.ob_step, step + 1),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
-        Card(Modifier.fillMaxWidth()) {
+        OutlinedCard(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(20.dp),
+            colors = nigerCardColors(),
+            border = nigerCardBorder()
+        ) {
             Column(
                 Modifier.fillMaxWidth().padding(20.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -801,7 +842,9 @@ private fun OnboardingScreen(controller: AuthController) {
                                 FilterChip(
                                     selected = level == key,
                                     onClick = { level = key },
-                                    label = { Text(levels.getOrElse(i) { key }) }
+                                    label = { Text(levels.getOrElse(i) { key }) },
+                                    colors = nigerChipColors(),
+                                    border = nigerChipBorder(level == key)
                                 )
                             }
                         }
@@ -821,7 +864,9 @@ private fun OnboardingScreen(controller: AuthController) {
                                         chosenSubjects =
                                             if (key in chosenSubjects) chosenSubjects - key else chosenSubjects + key
                                     },
-                                    label = { Text(subjects.getOrElse(i) { key }) }
+                                    label = { Text(subjects.getOrElse(i) { key }) },
+                                    colors = nigerChipColors(),
+                                    border = nigerChipBorder(key in chosenSubjects)
                                 )
                             }
                         }
@@ -838,7 +883,9 @@ private fun OnboardingScreen(controller: AuthController) {
                                 FilterChip(
                                     selected = goal == minutes,
                                     onClick = { goal = minutes },
-                                    label = { Text(stringResource(R.string.min_per_day, minutes)) }
+                                    label = { Text(stringResource(R.string.min_per_day, minutes)) },
+                                    colors = nigerChipColors(),
+                                    border = nigerChipBorder(goal == minutes)
                                 )
                             }
                         }
@@ -861,11 +908,11 @@ private fun OnboardingScreen(controller: AuthController) {
                                 )
                             }.getOrNull()
                         }
-                        OutlinedButton(onClick = { showDatePicker = true }, Modifier.fillMaxWidth().height(52.dp)) {
+                        OutlinedButton(onClick = { showDatePicker = true }, Modifier.fillMaxWidth().height(52.dp), colors = nigerOutlinedButtonColors(), border = nigerOutlinedButtonBorder()) {
                             Text(formatted ?: stringResource(R.string.ob_exam_pick))
                         }
                         if (examDate != null) {
-                            TextButton(onClick = { examDate = null }) {
+                            TextButton(onClick = { examDate = null }, colors = nigerLinkButtonColors()) {
                                 Text(stringResource(R.string.ob_exam_clear))
                             }
                         }
@@ -876,13 +923,13 @@ private fun OnboardingScreen(controller: AuthController) {
         }
         if (saveFailed) {
             ErrorText(R.string.err_profile_save)
-            OutlinedButton(onClick = controller::finishLocally, Modifier.fillMaxWidth()) {
+            OutlinedButton(onClick = controller::finishLocally, Modifier.fillMaxWidth(), colors = nigerOutlinedButtonColors(), border = nigerOutlinedButtonBorder()) {
                 Text(stringResource(R.string.continue_anyway))
             }
         }
         Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
             if (step > 0) {
-                OutlinedButton(onClick = { step-- }, enabled = !busy) { Text(stringResource(R.string.back)) }
+                OutlinedButton(onClick = { step-- }, enabled = !busy, colors = nigerOutlinedButtonColors(), border = nigerOutlinedButtonBorder()) { Text(stringResource(R.string.back)) }
             } else {
                 Spacer(Modifier.width(1.dp))
             }
@@ -898,19 +945,19 @@ private fun OnboardingScreen(controller: AuthController) {
                     onClick = { finish() },
                     enabled = !busy,
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = Color(0xFF2E8B4A),
-                        contentColor = Color.White
+                        containerColor = LocalNigerPalette.current.greenStrong,
+                        contentColor = MaterialTheme.colorScheme.onPrimary
                     )
                 ) {
                     if (busy) {
-                        CircularProgressIndicator(Modifier.size(18.dp), color = Color.White, strokeWidth = 2.dp)
+                        CircularProgressIndicator(Modifier.size(18.dp), color = MaterialTheme.colorScheme.onPrimary, strokeWidth = 2.dp)
                         Spacer(Modifier.width(8.dp))
                     }
                     Text(stringResource(R.string.ob_finish))
                 }
             }
         }
-        TextButton(onClick = controller::signOut, modifier = Modifier.align(Alignment.CenterHorizontally)) {
+        TextButton(onClick = controller::signOut, modifier = Modifier.align(Alignment.CenterHorizontally), colors = nigerLinkButtonColors()) {
             Text(stringResource(R.string.sign_out))
         }
     }
@@ -928,10 +975,10 @@ private fun OnboardingScreen(controller: AuthController) {
                         examDate = Instant.ofEpochMilli(millis).atZone(ZoneOffset.UTC).toLocalDate().toString()
                     }
                     showDatePicker = false
-                }) { Text(stringResource(R.string.ok)) }
+                }, colors = nigerLinkButtonColors()) { Text(stringResource(R.string.ok)) }
             },
             dismissButton = {
-                TextButton(onClick = { showDatePicker = false }) { Text(stringResource(R.string.cancel)) }
+                TextButton(onClick = { showDatePicker = false }, colors = nigerLinkButtonColors()) { Text(stringResource(R.string.cancel)) }
             }
         ) {
             DatePicker(state = pickerState)
