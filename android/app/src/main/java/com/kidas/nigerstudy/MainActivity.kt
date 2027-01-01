@@ -68,6 +68,7 @@ class MainActivity : ComponentActivity() {
         var splash by rememberSaveable { mutableStateOf(true) }
         var tab by rememberSaveable { mutableIntStateOf(0) }
         val updater = remember { Updater(applicationContext) }
+        val auth = remember { AuthController(applicationContext) }
         LaunchedEffect(Unit) {
             if (splash) { delay(1400); splash = false }
         }
@@ -83,6 +84,12 @@ class MainActivity : ComponentActivity() {
             }
             return
         }
+        val ready = auth.state as? AuthState.Ready
+        if (ready == null) {
+            AuthScreens(auth) { code -> set("lang", code) }
+            UpdateSheet(updater)
+            return
+        }
         Scaffold(bottomBar = {
             NavigationBar {
                 tabs.forEachIndexed { i, (label, icon) ->
@@ -96,15 +103,18 @@ class MainActivity : ComponentActivity() {
         }) { pad ->
             Column(Modifier.padding(pad).fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 Text(stringResource(tabs[tab].first), style = MaterialTheme.typography.titleLarge)
-                if (tab == 4) Settings(isDark, updater) else Text(stringResource(R.string.soon))
+                if (tab == 4) Settings(isDark, updater, ready.profile, auth::signOut)
+                else Text(stringResource(R.string.soon))
             }
         }
         UpdateSheet(updater)
     }
 
     @Composable
-    private fun Settings(isDark: Boolean, updater: Updater) {
+    private fun Settings(isDark: Boolean, updater: Updater, profile: UserProfile, onSignOut: () -> Unit) {
         val current = LocalConfiguration.current.locales[0].language
+        if (profile.name.isNotBlank()) Text(profile.name, style = MaterialTheme.typography.titleMedium)
+        if (profile.email.isNotBlank()) Text(profile.email, style = MaterialTheme.typography.bodyMedium)
         Text(stringResource(R.string.language))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf("fr" to "Français", "en" to "English", "ha" to "Hausa").forEach { (code, name) ->
@@ -114,6 +124,7 @@ class MainActivity : ComponentActivity() {
         Text(stringResource(R.string.theme))
         Switch(checked = isDark, onCheckedChange = { set("theme", if (it) "dark" else "light") })
         OutlinedButton(onClick = { updater.check(manual = true) }) { Text(stringResource(R.string.check)) }
+        OutlinedButton(onClick = onSignOut) { Text(stringResource(R.string.sign_out)) }
         Text("v" + BuildConfig.VERSION_NAME, style = MaterialTheme.typography.labelMedium)
     }
 }

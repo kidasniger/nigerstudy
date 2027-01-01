@@ -19,4 +19,95 @@
 <string name="language">Langue</string>
 <string name="soon">Bientôt disponible</string>
 <string name="dlfail">Le téléchargement a échoué</string>
+<!-- Lot 2 : comptes et accueil -->
+<string name="hero_sub">Importe un cours, obtiens résumé, flashcards, quiz et carte mentale, révise au bon moment.</string>
+<string name="free_badge">100 % gratuit</string>
+<string name="create_account">Créer un compte gratuit</string>
+<string name="sign_in">Se connecter</string>
+<string name="sign_up">Créer un compte</string>
+<string name="feat1">Résumés clairs</string>
+<string name="feat1d">L’essentiel de chaque cours, en quelques points.</string>
+<string name="feat2">Révision espacée</string>
+<string name="feat2d">Les cartes reviennent juste au bon moment.</string>
+<string name="feat3">Quiz et suivi</string>
+<string name="feat3d">Mesure tes progrès, matière par matière.</string>
+<string name="full_name">Nom complet</string>
+<string name="email">Adresse e-mail</string>
+<string name="password">Mot de passe</string>
+<string name="confirm_password">Confirmer le mot de passe</string>
+<string name="show_password">Afficher</string>
+<string name="hide_password">Masquer</string>
+<string name="remember_me">Se souvenir de moi</string>
+<string name="forgot_password">Mot de passe oublié ?</string>
+<string name="have_account">Déjà un compte ?</string>
+<string name="no_account">Pas encore de compte ?</string>
+<string name="terms">J’accepte les conditions d’utilisation</string>
+<string name="sign_out">Se déconnecter</string>
+<string name="loading">Chargement…</string>
+<string name="retry">Réessayer</string>
+<string name="next">Suivant</string>
+<string name="back">Retour</string>
+<string name="skip">Passer</string>
+<string name="cancel">Annuler</string>
+<string name="ok">OK</string>
+<string name="optional">facultatif</string>
+<string name="continue_anyway">Continuer quand même</string>
+<string name="pw_weak">Faible</string>
+<string name="pw_fair">Moyen</string>
+<string name="pw_good">Bon</string>
+<string name="pw_strong">Excellent</string>
+<string name="err_required">Ce champ est obligatoire</string>
+<string name="err_email">Entre une adresse e-mail valide</string>
+<string name="err_password">Au moins 8 caractères, avec des lettres et des chiffres</string>
+<string name="err_password_match">Les mots de passe ne correspondent pas</string>
+<string name="err_terms">Accepte les conditions pour continuer</string>
+<string name="err_invalid_credentials">E-mail ou mot de passe incorrect.</string>
+<string name="err_account_exists">Un compte existe déjà avec cet e-mail.</string>
+<string name="err_network">Pas de connexion. Vérifie ton réseau et réessaie.</string>
+<string name="err_too_many">Trop de tentatives. Attends un peu avant de réessayer.</string>
+<string name="err_user_disabled">Ce compte a été désactivé.</string>
+<string name="err_not_allowed">La connexion par e-mail n’est pas encore activée.</string>
+<string name="err_generic">Une erreur est survenue. Réessaie.</string>
+<string name="err_profile_load">Ton profil n’a pas pu être chargé. Vérifie ta connexion.</string>
+<string name="err_profile_save">Ton profil n’a pas pu être enregistré en ligne pour le moment.</string>
+<string name="auth_not_configured">Les comptes ne sont pas encore activés dans cette version. Réessaie après la prochaine mise à jour.</string>
+<string name="forgot_title">Mot de passe oublié</string>
+<string name="forgot_desc">Entre ton e-mail : nous t’envoyons un lien de réinitialisation.</string>
+<string name="forgot_send">Envoyer le lien</string>
+<string name="forgot_sent">Vérifie ta messagerie</string>
+<string name="forgot_sent_desc">Si un compte existe avec cet e-mail, un lien de réinitialisation vient d’être envoyé.</string>
+<string name="back_to_sign_in">Retour à la connexion</string>
+<string name="ob_title">Personnalisons ton apprentissage</string>
+<string name="ob_step">Étape %1$d sur 4</string>
+<string name="ob_level">Ton niveau</string>
+<string name="ob_level_desc">Pour adapter les contenus.</string>
+<string name="ob_subjects">Tes matières</string>
+<string name="ob_subjects_desc">Choisis-en une ou plusieurs.</string>
+<string name="ob_goal">Objectif quotidien</string>
+<string name="ob_goal_desc">Combien de minutes par jour ?</string>
+<string name="min_per_day">%1$d min / jour</string>
+<string name="ob_exam">Date d’examen</string>
+<string name="ob_exam_hint">Pour planifier tes révisions avant l’épreuve.</string>
+<string name="ob_exam_pick">Choisir une date</string>
+<string name="ob_exam_clear">Retirer la date</string>
+<string name="ob_finish">Commencer</string>
+<string-array name="levels">
+<item>Primaire</item>
+<item>Collège</item>
+<item>Lycée</item>
+<item>Université</item>
+<item>Formation continue</item>
+</string-array>
+<string-array name="subjects">
+<item>Mathématiques</item>
+<item>Physique-chimie</item>
+<item>SVT</item>
+<item>Histoire-géographie</item>
+<item>Français</item>
+<item>Anglais</item>
+<item>Haoussa</item>
+<item>Informatique</item>
+<item>Économie</item>
+<item>Autre</item>
+</string-array>
 </resources>
