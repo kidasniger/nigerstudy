@@ -75,7 +75,7 @@ class MainActivity : ComponentActivity() {
         LaunchedEffect(Unit) { updater.check(manual = false) }
 
         if (splash) {
-            Surface(Modifier.fillMaxSize()) {
+            Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background, contentColor = MaterialTheme.colorScheme.onBackground) {
                 Column(Modifier.fillMaxSize(), Arrangement.Center, Alignment.CenterHorizontally) {
                     Image(painterResource(R.drawable.logo), stringResource(R.string.app_name))
                     Spacer(Modifier.height(16.dp))
@@ -90,17 +90,31 @@ class MainActivity : ComponentActivity() {
             UpdateSheet(updater)
             return
         }
-        Scaffold(bottomBar = {
-            NavigationBar {
-                tabs.forEachIndexed { i, (label, icon) ->
-                    NavigationBarItem(
-                        selected = tab == i, onClick = { tab = i },
-                        icon = { Icon(painterResource(icon), null) },
-                        label = { Text(stringResource(label), maxLines = 1) }
-                    )
+        Scaffold(
+            containerColor = MaterialTheme.colorScheme.background,
+            contentColor = MaterialTheme.colorScheme.onBackground,
+            bottomBar = {
+                NavigationBar(
+                    containerColor = MaterialTheme.colorScheme.surface,
+                    contentColor = MaterialTheme.colorScheme.onSurface
+                ) {
+                    tabs.forEachIndexed { i, (label, icon) ->
+                        NavigationBarItem(
+                            selected = tab == i, onClick = { tab = i },
+                            icon = { Icon(painterResource(icon), null) },
+                            label = { Text(stringResource(label), maxLines = 1) },
+                            colors = NavigationBarItemDefaults.colors(
+                                selectedIconColor = LocalNigerPalette.current.primaryInk,
+                                selectedTextColor = LocalNigerPalette.current.primaryInk,
+                                indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+                                unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        )
+                    }
                 }
             }
-        }) { pad ->
+        ) { pad ->
             Column(Modifier.padding(pad).fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 Text(stringResource(tabs[tab].first), style = MaterialTheme.typography.titleLarge)
                 if (tab == 4) Settings(isDark, updater, ready.profile, auth::signOut)
@@ -118,13 +132,24 @@ class MainActivity : ComponentActivity() {
         Text(stringResource(R.string.language))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf("fr" to "Français", "en" to "English", "ha" to "Hausa").forEach { (code, name) ->
-                FilterChip(selected = current == code, onClick = { set("lang", code) }, label = { Text(name) })
+                FilterChip(selected = current == code, onClick = { set("lang", code) }, label = { Text(name) }, colors = nigerChipColors(), border = nigerChipBorder(current == code))
             }
         }
         Text(stringResource(R.string.theme))
-        Switch(checked = isDark, onCheckedChange = { set("theme", if (it) "dark" else "light") })
-        OutlinedButton(onClick = { updater.check(manual = true) }) { Text(stringResource(R.string.check)) }
-        OutlinedButton(onClick = onSignOut) { Text(stringResource(R.string.sign_out)) }
+        Switch(
+            checked = isDark,
+            onCheckedChange = { set("theme", if (it) "dark" else "light") },
+            colors = SwitchDefaults.colors(
+                checkedThumbColor = MaterialTheme.colorScheme.surface,
+                checkedTrackColor = MaterialTheme.colorScheme.secondary,
+                checkedBorderColor = MaterialTheme.colorScheme.secondary,
+                uncheckedThumbColor = MaterialTheme.colorScheme.surface,
+                uncheckedTrackColor = LocalNigerPalette.current.borderStrong,
+                uncheckedBorderColor = LocalNigerPalette.current.borderStrong
+            )
+        )
+        OutlinedButton(onClick = { updater.check(manual = true) }, colors = nigerOutlinedButtonColors(), border = nigerOutlinedButtonBorder()) { Text(stringResource(R.string.check)) }
+        OutlinedButton(onClick = onSignOut, colors = nigerOutlinedButtonColors(), border = nigerOutlinedButtonBorder()) { Text(stringResource(R.string.sign_out)) }
         Text("v" + BuildConfig.VERSION_NAME, style = MaterialTheme.typography.labelMedium)
     }
 }
