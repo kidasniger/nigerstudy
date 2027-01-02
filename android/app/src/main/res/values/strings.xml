@@ -117,6 +117,12 @@
 <string name="see_all">Tout voir</string>
 <string name="lib_empty">Aucun cours pour l’instant</string>
 <string name="lib_empty_desc">Tes cours importés apparaîtront ici.</string>
+<!-- Écran 8 : révision -->
+<string name="review">Révision du jour</string>
+<string name="empty_review">Rien à réviser aujourd’hui</string>
+<string name="empty_review_desc">Tes cartes reviendront demain. Tu peux aussi étudier de nouvelles leçons.</string>
+<string name="weak_points">Points faibles</string>
+<string name="weak_btn">Réviser mes points faibles</string>
 <string-array name="days_short"><item>Lun</item><item>Mar</item><item>Mer</item><item>Jeu</item><item>Ven</item><item>Sam</item><item>Dim</item></string-array>
 <string-array name="days_full"><item>lundi</item><item>mardi</item><item>mercredi</item><item>jeudi</item><item>vendredi</item><item>samedi</item><item>dimanche</item></string-array>
 <string-array name="months_short"><item>janv.</item><item>févr.</item><item>mars</item><item>avr.</item><item>mai</item><item>juin</item><item>juil.</item><item>août</item><item>sept.</item><item>oct.</item><item>nov.</item><item>déc.</item></string-array>

@@ -117,6 +117,12 @@
 <string name="see_all">Duba duka</string>
 <string name="lib_empty">Babu darasi tukuna</string>
 <string name="lib_empty_desc">Darussanka da ka shigo da su za su bayyana a nan.</string>
+<!-- Allo 8: sake karatu -->
+<string name="review">Sake karatu na yau</string>
+<string name="empty_review">Babu abin sake karatu yau</string>
+<string name="empty_review_desc">Katunanka za su dawo gobe. Za ka iya kuma karantar darussa sababba.</string>
+<string name="weak_points">Ragunanka</string>
+<string name="weak_btn">Sake karatu kan ragunanka</string>
 <string-array name="days_short"><item>Lit</item><item>Tal</item><item>Lar</item><item>Alh</item><item>Jum</item><item>Asa</item><item>Lah</item></string-array>
 <string-array name="days_full"><item>Litinin</item><item>Talata</item><item>Laraba</item><item>Alhamis</item><item>Juma’a</item><item>Asabar</item><item>Lahadi</item></string-array>
 <string-array name="months_short"><item>Jan</item><item>Fab</item><item>Mar</item><item>Afi</item><item>May</item><item>Yun</item><item>Yul</item><item>Agu</item><item>Sat</item><item>Okt</item><item>Nuw</item><item>Dis</item></string-array>

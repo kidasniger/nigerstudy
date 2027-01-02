@@ -111,7 +111,13 @@ class MainActivity : ComponentActivity() {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        stringResource(if (tab == 0) R.string.dashboard else tabs[tab].first),
+                        stringResource(
+                            when (tab) {
+                                0 -> R.string.dashboard
+                                1 -> R.string.review
+                                else -> tabs[tab].first
+                            }
+                        ),
                         color = scheme.onSurface,
                         fontSize = 17.sp, lineHeight = 21.sp, fontWeight = FontWeight.Bold,
                         maxLines = 1,
@@ -168,6 +174,7 @@ class MainActivity : ComponentActivity() {
                     .padding(start = 20.dp, end = 20.dp, bottom = 28.dp)
             ) {
                 if (tab == 0) DashboardScreen(ready.profile) { tab = 2 }
+                else if (tab == 1) ReviewScreen { tab = 2 }
                 else if (tab == 4) Settings(isDark, updater, ready.profile, auth::signOut)
                 else Text(
                     stringResource(R.string.soon),
