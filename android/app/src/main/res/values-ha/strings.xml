@@ -123,6 +123,17 @@
 <string name="empty_review_desc">Katunanka za su dawo gobe. Za ka iya kuma karantar darussa sababba.</string>
 <string name="weak_points">Ragunanka</string>
 <string name="weak_btn">Sake karatu kan ragunanka</string>
+<!-- Allo 9: laburari -->
+<string name="library">Laburari</string>
+<string name="search_placeholder">Nemi darasi, wasu fanni…</string>
+<string name="filter_all">Duka</string>
+<string name="results_one">Darasi %1$d</string>
+<string name="results_other">Darussa %1$d</string>
+<string name="no_results">Ba a sami komo ba</string>
+<string name="no_results_desc">Ka gwada wata kalma, ko ka shigo da sabon darasi.</string>
+<string name="import_cta">Shigo da</string>
+<string name="pages_n">shafuka %1$d</string>
+<string name="cards_n">katuna %1$d</string>
 <string-array name="days_short"><item>Lit</item><item>Tal</item><item>Lar</item><item>Alh</item><item>Jum</item><item>Asa</item><item>Lah</item></string-array>
 <string-array name="days_full"><item>Litinin</item><item>Talata</item><item>Laraba</item><item>Alhamis</item><item>Juma’a</item><item>Asabar</item><item>Lahadi</item></string-array>
 <string-array name="months_short"><item>Jan</item><item>Fab</item><item>Mar</item><item>Afi</item><item>May</item><item>Yun</item><item>Yul</item><item>Agu</item><item>Sat</item><item>Okt</item><item>Nuw</item><item>Dis</item></string-array>

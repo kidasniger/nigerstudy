@@ -115,6 +115,7 @@ class MainActivity : ComponentActivity() {
                             when (tab) {
                                 0 -> R.string.dashboard
                                 1 -> R.string.review
+                                2 -> R.string.library
                                 else -> tabs[tab].first
                             }
                         ),
@@ -175,6 +176,7 @@ class MainActivity : ComponentActivity() {
             ) {
                 if (tab == 0) DashboardScreen(ready.profile) { tab = 2 }
                 else if (tab == 1) ReviewScreen { tab = 2 }
+                else if (tab == 2) LibraryScreen()
                 else if (tab == 4) Settings(isDark, updater, ready.profile, auth::signOut)
                 else Text(
                     stringResource(R.string.soon),
