@@ -81,3 +81,9 @@ Après CHAQUE étape : ajouter un rapport, mettre à jour `PLAN.md` si l’état
 - Écarts assumés : pointillés du bouton Importer approchés en Compose (tirets 7/5), illustration et ombres approximatives comme les écrans précédents, largeur max du texte vide 34ch convertie en ≈252 dp.
 - Résultat : code écrit en local, rien poussé. Kotlin NON compilé localement (pas de JDK ni de SDK Android) : GitHub Actions servira de vérification après push.
 - Reste : pousser, ouvrir la PR et la présenter, fusionner et lancer le build sur accord explicite, valider l'écran sur téléphone en clair et sombre, puis écran 10 Assistant IA.
+
+### 2027-01-02 - Écran 9 : build run n°9 échoué, correctif codé
+- Fait : écran 9 Bibliothèque poussé et fusionné (PR n°7, merge `1edf40f`), build GitHub Actions run n°9 lancé.
+- Résultat : **échec de compilation**, erreur exacte `Library.kt:66:19 Function 'public' exposes its 'internal' parameter type 'LibraryCourse'` : `LibraryScreen` est publique (comme les autres écrans) mais son paramètre `List<LibraryCourse>` exposait le modèle déclaré `internal`. Aucune release v1.0-b9 publiée ; écran 9 non validé, rien à tester sur téléphone pour l'instant.
+- Correctif (branche locale `correctif-ecran-9`, depuis `ecran-9-bibliotheque`) : modèle `LibraryCourse` rendu public (retrait du mot-clé `internal`), comme `UserProfile` exposé par `DashboardScreen` ; ses propriétés sont toutes de types publics (`String`, `Int`, `NigerIconKind`). Aucun autre changement de code ; vérification qu'aucune autre exposition public/internal ne subsiste dans `Library.kt`. Kotlin toujours NON compilé localement (pas de JDK ni de SDK Android) : le prochain build GitHub Actions servira de vérification.
+- Reste : pousser, ouvrir la PR du correctif et la présenter, fusionner et lancer le build sur accord explicite, valider l'écran 9 sur téléphone en clair et sombre, puis écran 10 Assistant IA.

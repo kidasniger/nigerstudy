@@ -53,7 +53,7 @@ import androidx.compose.ui.unit.sp
  */
 
 /** Cours de la bibliothèque (créé par l'import, écran ultérieur). */
-internal data class LibraryCourse(
+data class LibraryCourse(
     val title: String,
     val subjectIndex: Int,
     val pages: Int,
