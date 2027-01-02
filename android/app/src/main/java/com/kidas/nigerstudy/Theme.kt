@@ -555,7 +555,8 @@ fun NigerBanner(text: String, modifier: Modifier = Modifier, error: Boolean = tr
 
 enum class NigerIconKind {
     ChevronLeft, ChevronRight, Check, User, Mail, Lock, Eye, EyeOff,
-    Calendar, Info, Alert, BookOpen, Refresh, Chart, Logout, Flame, Plus, Clock, Cards
+    Calendar, Info, Alert, BookOpen, Refresh, Chart, Logout, Flame, Plus, Clock, Cards,
+    Search, Upload
 }
 
 /**
@@ -697,6 +698,22 @@ fun NigerIcon(kind: NigerIconKind, size: Dp, tint: Color, modifier: Modifier = M
                     moveTo(8f * u, 4.2f * u); lineTo(17.8f * u, 4f * u)
                     quadraticBezierTo(20f * u, 4f * u, 20f * u, 6.3f * u)
                     lineTo(20f * u, 17.3f * u)
+                }
+                drawPath(path, tint, style = stroke)
+            }
+            NigerIconKind.Search -> {
+                circle(11f, 11f, 6.5f)
+                line(16f to 16f, 21f to 21f)
+            }
+            NigerIconKind.Upload -> {
+                line(12f to 15.5f, 12f to 5f)
+                line(7.5f to 9.5f, 12f to 5f, 16.5f to 9.5f)
+                val path = Path().apply {
+                    moveTo(4.5f * u, 16.5f * u); lineTo(4.5f * u, 18.5f * u)
+                    quadraticBezierTo(4.5f * u, 20.5f * u, 6.5f * u, 20.5f * u)
+                    lineTo(17.5f * u, 20.5f * u)
+                    quadraticBezierTo(19.5f * u, 20.5f * u, 19.5f * u, 18.5f * u)
+                    lineTo(19.5f * u, 16.5f * u)
                 }
                 drawPath(path, tint, style = stroke)
             }

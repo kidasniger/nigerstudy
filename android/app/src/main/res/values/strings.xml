@@ -123,6 +123,17 @@
 <string name="empty_review_desc">Tes cartes reviendront demain. Tu peux aussi étudier de nouvelles leçons.</string>
 <string name="weak_points">Points faibles</string>
 <string name="weak_btn">Réviser mes points faibles</string>
+<!-- Écran 9 : bibliothèque -->
+<string name="library">Bibliothèque</string>
+<string name="search_placeholder">Rechercher un cours, une matière…</string>
+<string name="filter_all">Tout</string>
+<string name="results_one">%1$d cours</string>
+<string name="results_other">%1$d cours</string>
+<string name="no_results">Aucun résultat</string>
+<string name="no_results_desc">Essaie un autre mot, ou importe un nouveau cours.</string>
+<string name="import_cta">Importer</string>
+<string name="pages_n">%1$d pages</string>
+<string name="cards_n">%1$d cartes</string>
 <string-array name="days_short"><item>Lun</item><item>Mar</item><item>Mer</item><item>Jeu</item><item>Ven</item><item>Sam</item><item>Dim</item></string-array>
 <string-array name="days_full"><item>lundi</item><item>mardi</item><item>mercredi</item><item>jeudi</item><item>vendredi</item><item>samedi</item><item>dimanche</item></string-array>
 <string-array name="months_short"><item>janv.</item><item>févr.</item><item>mars</item><item>avr.</item><item>mai</item><item>juin</item><item>juil.</item><item>août</item><item>sept.</item><item>oct.</item><item>nov.</item><item>déc.</item></string-array>
