@@ -45,7 +45,7 @@ import java.util.Calendar
 
 /** .anim-tab>* : montée 14px + fondu, 320 ms, délai 26 ms par élément. */
 @Composable
-private fun DashEnter(index: Int, content: @Composable () -> Unit) {
+internal fun DashEnter(index: Int, content: @Composable () -> Unit) {
     var shown by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { shown = true }
     val p by animateFloatAsState(
@@ -389,7 +389,7 @@ private fun WeekBars(labels: List<String>) {
 
 /** illuDone(150) de la maquette, redessinée en Canvas (viewBox 180x120). */
 @Composable
-private fun IlluDone(widthDp: Int) {
+internal fun IlluDone(widthDp: Int) {
     val scheme = MaterialTheme.colorScheme
     val palette = LocalNigerPalette.current
     Canvas(Modifier.size(width = widthDp.dp, height = (widthDp * 120 / 180).dp)) {
